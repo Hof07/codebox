@@ -1,9 +1,11 @@
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
     <div>
-      hey
+      <h1 className="font-game text-2xl">Hello Dear</h1>
+      <Button>buy</Button>
     </div>
   );
 }
