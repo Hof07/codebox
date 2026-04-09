@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Pixelify_Sans, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Pixelify_Sans, Inter, Jersey_10 } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import Provider from "./provider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -15,11 +16,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const GameFont = Pixelify_Sans({
+const GameFont = Jersey_10({
   subsets: ["latin"],
   variable: "--font-game",
+  weight: ['400']
 });
-
 
 
 export const metadata: Metadata = {
@@ -35,17 +36,28 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
+        'dark',
         "h-full",
         "antialiased",
         geistSans.variable,
         geistMono.variable,
         "font-sans",
         inter.variable,
-        GameFont.variable
+        GameFont.variable,
       )}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Provider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </Provider>
+      </body>
     </html>
   );
 }

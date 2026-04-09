@@ -1,15 +1,17 @@
 import { Button } from "@/components/ui/button";
+import Header from "./_components/Header";
+import Hero from "./_components/Hero";
 
-/**
- * 
- * @returns 
- */
+
 
 export default function Home() {
   return (
-    <div>
-      <h1 className="font-game text-2xl">Hello Dear</h1>
-      <Button>buy item</Button>
+    <div className="flex flex-col items-center">
+      {/* Header */}
+      <Header />
+      
+      {/* hero */}
+      <Hero />
     </div>
   );
 }
