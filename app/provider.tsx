@@ -1,14 +1,20 @@
+'use client'
+
 import React from "react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
-function Provider({
+export default function Provider({
   children,
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
   return (
-    //  <div>provider</div>
-    <NextThemesProvider {...props}>{children}</NextThemesProvider>
+    <NextThemesProvider
+      {...props}
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem={false}
+    >
+      {children}
+    </NextThemesProvider>
   );
 }
-
-export default Provider;

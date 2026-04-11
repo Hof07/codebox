@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import React from "react";
@@ -10,6 +12,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import Link from "next/link";
+import { useUser, UserButton } from "@clerk/nextjs";
 
 const courses = [
   {
@@ -69,6 +72,8 @@ const courses = [
 ];
 
 function Header() {
+  const { isSignedIn } = useUser();
+
   return (
     <div className="p-4 max-w-7xl flex justify-between items-center w-full">
       <div className="flex gap-2 items-center">
@@ -103,6 +108,7 @@ function Header() {
               </ul>
             </NavigationMenuContent>
           </NavigationMenuItem>
+
           <NavigationMenuItem>
             <NavigationMenuLink asChild>
               <Link
@@ -113,6 +119,7 @@ function Header() {
               </Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
+
           <NavigationMenuItem>
             <NavigationMenuLink asChild>
               <Link
@@ -123,6 +130,7 @@ function Header() {
               </Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
+
           <NavigationMenuItem>
             <NavigationMenuLink asChild>
               <Link
@@ -136,10 +144,24 @@ function Header() {
         </NavigationMenuList>
       </NavigationMenu>
 
-      {/* SignUp */}
-      <Button className="font-game text-2xl" variant={"pixel"}>
-        Signup
-      </Button>
+      {/* Auth Section */}
+      {isSignedIn ? (
+        <div className="flex items-center gap-3">
+          <Link href="/dashboard">
+            <Button className="font-game text-2xl" variant={"pixel"}>
+              Dashboard
+            </Button>
+          </Link>
+          {/* <UserButton afterSignOutUrl="/" /> */}
+          <UserButton />
+        </div>
+      ) : (
+        <Link href="/sign-up">
+          <Button className="font-game text-2xl" variant={"pixel"}>
+            Signup
+          </Button>
+        </Link>
+      )}
     </div>
   );
 }
